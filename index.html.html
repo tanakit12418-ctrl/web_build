@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BUILD MATE | Engineering Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --navy: #14263d;
+    --navy2: #1c3552;
+    --blue: #315d85;
+    --orange: #f2a72d;
+    --bg: #f2f5f9;
+    --white: #ffffff;
+    --text: #26374b;
+    --muted: #7b899a;
+    --border: #e2e8f0;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Tahoma, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: var(--navy);
+    color: white;
+    padding: 25px 18px;
+    flex-shrink: 0;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.logo-sub {
+    font-size: 11px;
+    color: #9bacc0;
+    letter-spacing: 2px;
+    margin-bottom: 40px;
+}
+
+.menu-title {
+    font-size: 11px;
+    color: #8295aa;
+    margin: 20px 10px 10px;
+}
+
+.menu {
+    display: block;
+    color: #d1dce8;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.menu.active {
+    background: var(--navy2);
+    color: var(--orange);
+    border-left: 3px solid var(--orange);
+}
+
+.sidebar-bottom {
+    margin-top: 80px;
+    font-size: 12px;
+    color: #8295aa;
+    line-height: 1.8;
+}
+
+/* MAIN */
+
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 35px;
+}
+
+.topbar h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.status {
+    font-size: 12px;
+    color: #15803d;
+    background: #ecfdf3;
+    padding: 8px 13px;
+    border-radius: 20px;
+}
+
+.main {
+    max-width: 1200px;
+    padding: 30px;
+    margin: auto;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    font-size: 25px;
+    margin: 0 0 8px;
+}
+
+.page-heading p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 13px;
+}
+
+/* CARDS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.stat-sub {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* PANELS */
+
+.panel {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    margin-bottom: 18px;
+}
+
+.panel-heading h3 {
+    margin: 0;
+    font-size: 16px;
+}
+
+.step {
+    font-size: 11px;
+    color: var(--blue);
+    background: #edf4fa;
+    padding: 6px 10px;
+    border-radius: 5px;
+}
+
+/* FORM */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 8px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d7e0e9;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+    color: var(--text);
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--blue);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.grid3 {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 15px;
+}
+
+.unit {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+/* BUTTON */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.calculate {
+    width: 100%;
+    background: var(--orange);
+    color: var(--navy);
+    margin-top: 22px;
+}
+
+.calculate:hover {
+    background: #e99a18;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* RESULT */
+
+.result-box {
+    background: #f0f7fc;
+    border: 1px solid #dceaf5;
+    padding: 20px;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.total {
+    font-size: 30px;
+    font-weight: bold;
+    color: #176b48;
+    margin-top: 8px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.item:last-child {
+    border-bottom: none;
+}
+
+.item small {
+    display: block;
+    color: var(--muted);
+    margin-top: 5px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.note {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 20px;
+}
+
+@media(max-width:850px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+}
+
+@media(max-width:550px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .grid, .grid3 {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+
+    <div class="logo">BUILD <span>MATE.</span></div>
+    <div class="logo-sub">ENGINEERING SYSTEM</div>
+
+    <div class="menu-title">WORKSPACE</div>
+
+    <a href="#" class="menu active">▦ ภาพรวมระบบ</a>
+    <a href="#calculator" class="menu">▤ คำนวณวัสดุ</a>
+    <a href="#resultBox" class="menu">▣ ผลการคำนวณ</a>
+    <a href="#historyPanel" class="menu">◷ ประวัติการทำงาน</a>
+
+    <div class="menu-title">INFORMATION</div>
+    <a href="#information" class="menu">ⓘ เกี่ยวกับระบบ</a>
+
+    <div class="sidebar-bottom">
+        BUILD MATE V1.0<br>
+        Construction Calculator<br>
+        Student Engineering Project
+    </div>
+
+</aside>
+
+<div class="content">
+
+<header class="topbar">
+    <h2>Engineering Dashboard</h2>
+    <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<main class="main">
+
+    <div class="page-heading">
+        <h1>Construction Calculator</h1>
+        <p>ระบบคำนวณปริมาณวัสดุและประมาณราคางานก่อสร้าง</p>
+    </div>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <div class="stat-label">PROJECT TYPE</div>
+            <div class="stat-value" style="font-size:19px">
+                BUILDING
+            </div>
+            <div class="stat-sub">Construction Estimation</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">CALCULATION UNIT</div>
+            <div class="stat-value">m³</div>
+            <div class="stat-sub">ลูกบาศก์เมตร (คิว)</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-label">SYSTEM VERSION</div>
+            <div class="stat-value">1.0</div>
+            <div class="stat-sub">BUILD MATE ENGINEERING</div>
+        </div>
+
+    </div>
+
+    <section class="panel" id="calculator">
+
+        <div class="panel-heading">
+            <h3>01 / เลือกประเภทงานก่อสร้าง</h3>
+            <span class="step">STEP 01</span>
+        </div>
+
+        <label>ประเภทงาน</label>
+
+        <select id="type" onchange="changeType()">
+            <option value="mix">ผสมคอนกรีตเอง</option>
+            <option value="ready">คอนกรีตผสมเสร็จ</option>
+            <option value="soil">ดินถม</option>
+            <option value="sand">ทราย</option>
+            <option value="stone">หิน</option>
+        </select>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <h3>02 / ข้อมูลทางเรขาคณิต</h3>
+            <span class="step">STEP 02</span>
+        </div>
+
+        <div class="grid">
+
+            <div>
+                <label>ความกว้าง (เมตร)</label>
+                <input type="number" id="width" value="5" min="0.01" step="any">
+                <div class="unit">Width : m</div>
+            </div>
+
+            <div>
+                <label>ความยาว (เมตร)</label>
+                <input type="number" id="length" value="10" min="0.01" step="any">
+                <div class="unit">Length : m</div>
+            </div>
+
+        </div>
+
+        <label>ความหนาหรือความสูง (เมตร)</label>
+        <input type="number" id="thickness" value="0.15" min="0.001" step="any">
+        <div class="unit">Thickness / Height : m</div>
+
+        <label>เปอร์เซ็นต์เผื่อวัสดุ</label>
+        <select id="waste">
+            <option value="3">3%</option>
+            <option value="5" selected>5%</option>
+            <option value="10">10%</option>
+        </select>
+
+    </section>
+
+    <section class="panel hidden" id="mixBox">
+
+        <div class="panel-heading">
+            <h3>03 / กำหนดส่วนผสมคอนกรีต</h3>
+            <span class="step">MIX DESIGN</span>
+        </div>
+
+        <label>อัตราส่วนผสม</label>
+        <select id="ratio">
+            <option value="1:2:4">ปูน 1 : ทราย 2 : หิน 4</option>
+            <option value="1:2:3">ปูน 1 : ทราย 2 : หิน 3</option>
+        </select>
+
+        <label>น้ำหนักปูนต่อถุง</label>
+        <select id="bag_weight">
+            <option value="50">50 กิโลกรัม</option>
+            <option value="40">40 กิโลกรัม</option>
+        </select>
+
+    </section>
+
+    <section class="panel">
+
+        <div class="panel-heading">
+            <h3>04 / กำหนดราคาวัสดุ</h3>
+            <span class="step">COST ESTIMATION</span>
+        </div>
+
+        <div id="mixPrices">
+
+            <label>ราคาปูนซีเมนต์ / ถุง (บาท)</label>
+            <input type="number" id="cement_price" value="130" min="0">
+
+            <label>ราคาทราย / รถ 6 ล้อ (บาท)</label>
+            <input type="number" id="sand_price" value="1800" min="0">
+
+            <label>ราคาหิน / รถ 6 ล้อ (บาท)</label>
+            <input type="number" id="stone_price" value="2200" min="0">
+
+        </div>
+
+        <div id="otherPrice" class="hidden">
+
+            <label id="otherLabel">ราคาวัสดุ</label>
+            <input type="number" id="other_price" value="2500" min="0">
+
+        </div>
+
+        <div id="truckBox">
+            <label>ความจุรถบรรทุก (คิว)</label>
+            <input type="number" id="truck" value="5" min="0.01" step="any">
+        </div>
+
+    </section>
+
+    <button class="calculate" onclick="calculate()">
+        CALCULATE / คำนวณวัสดุและราคา
+    </button>
+
+    <section class="panel hidden" id="resultBox">
+
+        <div class="panel-heading">
+            <h3>05 / สรุปผลการคำนวณ</h3>
+            <span class="step">RESULT</span>
+        </div>
+
+        <div id="result"></div>
+
+    </section>
+
+    <section class="panel" id="historyPanel">
+
+        <div class="panel-heading">
+            <h3>06 / ประวัติการคำนวณ</h3>
+            <span class="step">HISTORY</span>
+        </div>
+
+        <div id="history">
+            ยังไม่มีข้อมูล
+        </div>
+
+        <button onclick="loadHistory()" style="
+            background:#e9eff5;
+            color:#26374b;
+            margin-top:15px;
+            width:100%;
+        ">
+            ↻ โหลดประวัติย้อนหลัง
+        </button>
+
+    </section>
+
+    <p class="note" id="information">
+        BUILD MATE V1.0 | Construction Material Calculator<br>
+        ระบบสำหรับประมาณปริมาณวัสดุและต้นทุนเบื้องต้น
+        ไม่รวมค่าแรง ค่าขนส่ง และค่าใช้จ่ายอื่น ๆ
+        ผลลัพธ์ขึ้นอยู่กับข้อมูลและสมมติฐานที่ผู้ใช้กำหนด
+        ควรตรวจสอบกับแบบก่อสร้างและผู้เชี่ยวชาญก่อนนำไปใช้จริง
+    </p>
+
+</main>
+</div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function changeType() {
+
+    const type = $("type").value;
+
+    $("mixBox").classList.toggle("hidden",type !== "mix");
+    $("mixPrices").classList.toggle("hidden",type !== "mix");
+    $("otherPrice").classList.toggle("hidden",type === "mix");
+    $("truckBox").classList.toggle("hidden",type === "ready");
+
+    const labels = {
+        ready:"ราคาคอนกรีตผสมเสร็จ / คิว (บาท)",
+        soil:"ราคาดินถม / คิว (บาท)",
+        sand:"ราคาทราย / รถ 6 ล้อ (บาท)",
+        stone:"ราคาหิน / รถ 6 ล้อ (บาท)"
+    };
+
+    $("otherLabel").textContent = labels[type] || "ราคาวัสดุ";
+
+    $("other_price").value =
+        type === "soil" ? 350 :
+        type === "sand" ? 1800 :
+        type === "stone" ? 2200 : 2500;
+
+    $("resultBox").classList.add("hidden");
+}
+
+async function calculate() {
+
+    const type = $("type").value;
+
+    const data = {
+        type,
+        width:$("width").value,
+        length:$("length").value,
+        thickness:$("thickness").value,
+        waste:$("waste").value,
+        ratio:$("ratio").value,
+        bag_weight:$("bag_weight").value,
+        truck:$("truck").value,
+
+        cement_price:$("cement_price").value,
+        sand_price:$("sand_price").value,
+        stone_price:$("stone_price").value,
+
+        ready_price:type === "ready" ? $("other_price").value : 0,
+        soil_price:type === "soil" ? $("other_price").value : 0
+    };
+
+    if(type === "sand") data.sand_price = $("other_price").value;
+    if(type === "stone") data.stone_price = $("other_price").value;
+
+    const required = [
+        "width","length","thickness","waste",
+        "cement_price","sand_price","stone_price",
+        "ready_price","soil_price"
+    ];
+
+    if(type === "mix") {
+        required.push("truck","bag_weight");
+    }
+
+    if(required.some(key =>
+        data[key] === "" ||
+        !Number.isFinite(Number(data[key])) ||
+        Number(data[key]) < 0
+    ) || Number(data.width) <= 0 ||
+       Number(data.length) <= 0 ||
+       Number(data.thickness) <= 0 ||
+       (type === "mix" && Number(data.truck) <= 0)) {
+
+        alert("กรุณากรอกข้อมูลให้ถูกต้อง");
+        return;
+    }
+
+    const button = document.querySelector(".calculate");
+
+    button.disabled = true;
+    button.textContent = "PROCESSING...";
+
+    try {
+
+        const response = await fetch("api.php", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body:JSON.stringify(data)
+        });
+
+        const result = await response.json();
+
+        if(!response.ok) {
+            throw new Error(result.error || "คำนวณไม่สำเร็จ");
+        }
+
+        showResult(result);
+        loadHistory();
+
+        $("resultBox").scrollIntoView({
+            behavior:"smooth",
+            block:"start"
+        });
+
+    } catch(error) {
+
+        alert(error.message);
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "CALCULATE / คำนวณวัสดุและราคา";
+
+    }
+}
+
+function showResult(data) {
+
+    let html = `
+        <div class="result-box">
+            <div class="stat-label">TOTAL VOLUME / ปริมาตรรวมเผื่อวัสดุ</div>
+            <div class="total">${Number(data.volume).toFixed(3)} m³</div>
+            <div class="unit">ลูกบาศก์เมตร (คิว)</div>
+        </div>
+
+        <h3 style="font-size:15px">รายการวัสดุที่ต้องเตรียม</h3>
+    `;
+
+    data.materials.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "item";
+
+        const left = document.createElement("div");
+        const name = document.createElement("b");
+        name.textContent = item.name;
+
+        const quantity = document.createElement("small");
+        quantity.textContent = item.quantity + " " + item.unit;
+
+        left.append(name,quantity);
+
+        const price = document.createElement("b");
+        price.textContent =
+            Number(item.price).toLocaleString("th-TH") + " บาท";
+
+        row.append(left,price);
+
+        const container = $("result");
+        container.appendChild(row);
+
+    });
+
+    $("result").innerHTML = html;
+
+    $("result").innerHTML += `
+        <div class="result-box" style="margin-top:20px">
+            <div class="stat-label">TOTAL MATERIAL COST</div>
+            <div class="total">
+                ${Number(data.total_price).toLocaleString("th-TH")} บาท
+            </div>
+        </div>
+    `;
+
+    // แสดงรายการวัสดุ
+    data.materials.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "item";
+
+        const left = document.createElement("div");
+        left.textContent = item.name;
+
+        const small = document.createElement("small");
+        small.textContent = item.quantity + " " + item.unit;
+
+        left.appendChild(small);
+
+        const right = document.createElement("b");
+        right.textContent =
+            Number(item.price).toLocaleString("th-TH") + " บาท";
+
+        row.append(left,right);
+
+        $("result").insertBefore(
+            row,
+            $("result").lastElementChild
+        );
+
+    });
+
+    $("resultBox").classList.remove("hidden");
+}
+
+async function loadHistory() {
+
+    try {
+
+        const response = await fetch("api.php");
+        const data = await response.json();
+
+        $("history").innerHTML = "";
+
+        const names = {
+            mix:"ผสมคอนกรีตเอง",
+            ready:"คอนกรีตผสมเสร็จ",
+            soil:"ดินถม",
+            sand:"ทราย",
+            stone:"หิน"
+        };
+
+        data.history.forEach(item => {
+
+            const row = document.createElement("div");
+            row.className = "item";
+
+            const left = document.createElement("span");
+            left.textContent = names[item.work_type] || item.work_type;
+
+            const right = document.createElement("b");
+            right.textContent =
+                Number(item.total_price).toLocaleString("th-TH") + " บาท";
+
+            row.append(left,right);
+            $("history").appendChild(row);
+
+        });
+
+        if(data.history.length === 0) {
+            $("history").textContent = "ยังไม่มีประวัติการคำนวณ";
+        }
+
+    } catch(error) {
+
+        $("history").textContent = "ไม่สามารถโหลดประวัติได้";
+
+    }
+}
+
+changeType();
+loadHistory();
+</script>
+
+</body>
+</html>
